@@ -1,0 +1,13 @@
+[Unit]
+Description=Final Sistemas Operativos
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/FinalSO/Ejercicio2
+ExecStart=/home/ubuntu/FinalSO/Ejercicio2/venv/bin/uvicorn app:app --host 0.0.0.0 --port 8000
+Restart=always
+Environment=BUCKET_NAME=bucketfinal-eg
+
+[Install]
+WantedBy=multi-user.target
